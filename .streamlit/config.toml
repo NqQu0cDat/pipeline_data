@@ -1,0 +1,56 @@
+[server]
+address = "127.0.0.1"
+# Transport headroom for the browser's decimal MB limit and multipart framing.
+# The loader enforces the exact 200 MiB application limit.
+maxUploadSize = 210
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[theme]
+base = "light"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "10px"
+buttonRadius = "8px"
+baseFontSize = 17
+font = "sans serif"
+
+[theme.light]
+primaryColor = "#A34917"
+backgroundColor = "#FFF7EF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14222C"
+linkColor = "#A34917"
+borderColor = "#D9CCC3"
+dataframeBorderColor = "#D9CCC3"
+dataframeHeaderBackgroundColor = "#F5EBE3"
+dataframeHeaderTextColor = "#14222C"
+chartCategoricalColors = ["#0B6970", "#2F5F8F", "#9A6700", "#8B4F45", "#60747F"]
+
+[theme.dark]
+primaryColor = "#64B5FF"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#1C1C1E"
+textColor = "#F5F5F7"
+linkColor = "#64B5FF"
+borderColor = "#545458"
+dataframeBorderColor = "#545458"
+dataframeHeaderBackgroundColor = "#2C2C2E"
+dataframeHeaderTextColor = "#F5F5F7"
+chartCategoricalColors = ["#62C0C7", "#7FA6D6", "#D6A950", "#D09284", "#93A8B3"]
+
+[theme.light.sidebar]
+backgroundColor = "#F5EBE3"
+secondaryBackgroundColor = "#FFF7EF"
+textColor = "#14222C"
+borderColor = "#D9CCC3"
+
+[theme.dark.sidebar]
+backgroundColor = "#121214"
+secondaryBackgroundColor = "#2C2C2E"
+textColor = "#F5F5F7"
+borderColor = "#545458"

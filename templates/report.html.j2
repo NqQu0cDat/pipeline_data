@@ -1,0 +1,49 @@
+{% extends "report_base.html.j2" %}
+{% set title = "Báo cáo chất lượng dữ liệu" %}
+{% block content %}
+    {% set metrics = [
+      ("Số dòng", before.n_rows, after.n_rows),
+      ("Số cột", before.n_cols, after.n_cols),
+      ("Dữ liệu thiếu", "%.2f%%"|format(before.total_missing_pct),
+                        "%.2f%%"|format(after.total_missing_pct)),
+      ("Dòng trùng", before.duplicate_rows, after.duplicate_rows),
+      ("Điểm chất lượng", before.data_quality_score, after.data_quality_score)
+    ] %}
+    <section>
+      <h2>Tổng quan sau làm sạch</h2>
+      <div class="cards">
+        {% for label, old, new in metrics if label != "Số cột" %}
+          <article class="card">{{ label }} <strong>{{ new }}</strong><span>Trước: {{ old }}</span></article>
+        {% endfor %}
+      </div>
+    </section>
+    <section>
+      <h2>So sánh trước và sau</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th>Chỉ số</th><th>Trước</th><th>Sau</th></tr></thead>
+          <tbody>
+          {% for label, old, new in metrics %}
+            <tr><th scope="row">{{ label }}</th><td>{{ old }}</td><td>{{ new }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>Nhật ký làm sạch</h2>
+      {% if cleaning_log %}
+      <div class="table">
+        <table>
+          <thead><tr><th>Bước</th><th>Cột</th><th>Hành động</th><th>Số dòng</th><th>Chi tiết</th></tr></thead>
+          <tbody>
+          {% for entry in cleaning_log %}
+            <tr><td>{{ entry.step }}</td><td>{{ entry.column or "—" }}</td><td>{{ entry.action }}</td>
+              <td>{{ entry.rows_affected }}</td><td>{{ entry.details }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}<p>Không có thao tác làm sạch để hiển thị.</p>{% endif %}
+    </section>
+{% endblock %}

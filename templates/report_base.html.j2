@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    :root { color-scheme: light; color: #14222c; background: #f4f7f9; }
+    body { margin: 0; font: 1.0625rem/1.5 system-ui, sans-serif; }
+    main { width: min(76rem, 100% - 2rem); margin: 2rem auto; }
+    header { padding-bottom: 1rem; }
+    h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.15; }
+    h2 { font-size: 1.25rem; line-height: 1.3; }
+    h3 { font-size: 1.0625rem; line-height: 1.35; }
+    header p, .scope { margin: .45rem 0 0; color: #52636f; overflow-wrap: anywhere; }
+    section { margin-top: 1.75rem; }
+    .cards, .charts { display: grid; gap: 1rem; }
+    .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+    .charts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+    .card, .chart, .table, .brief { background: #fff; border: 1px solid #cbd6dc; border-radius: .5rem; }
+    .card, .chart, .brief { padding: 1rem; overflow-wrap: anywhere; }
+    .brief, .card:first-child { border-inline-start: .1875rem solid #0b6970; }
+    .brief h2, .chart h3 { margin-top: 0; }
+    .brief p:last-child { margin-bottom: 0; }
+    .brief .headline { font-size: 1.125rem; font-weight: 650; }
+    .card strong { display: block; margin-top: .35rem; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+    .card span, .scope { color: #52636f; font-size: .875rem; }
+    .chart { min-width: 0; }
+    .chart:first-child { grid-column: 1 / -1; }
+    .table { overflow-x: auto; }
+    details { margin-top: 1rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: .65rem .85rem; text-align: left; border-bottom: 1px solid #cbd6dc; }
+    th { background: #f4f7f9; }
+    :focus-visible { outline: 3px solid #0b6970; outline-offset: 2px; }
+    @media (prefers-contrast: more) { .card, .chart, .table, .brief { border-color: currentColor; } }
+    @media print {
+      :root { background: white; }
+      main { margin: 0; width: 100%; }
+      .cards, .charts { display: block; }
+      .card, .brief, .chart, tr { break-inside: avoid; }
+      .card, .chart { margin-block: .5rem; }
+      .modebar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>{{ title }}</h1>
+      <p>{{ filename }}</p>
+      <p>Ngày tạo {{ generated_at }}</p>
+    </header>
+    <section class="brief" aria-labelledby="brief-title">
+      <h2 id="brief-title">Tóm tắt 60 giây</h2>
+      <p class="scope">Toàn bộ lần chạy</p>
+      <p class="headline">{{ brief[0] }}</p>
+      {% for detail in brief[1] %}<p>{{ detail }}</p>{% endfor %}
+    </section>
+    {% block content %}{% endblock %}
+    {% macro show_chart(item) %}
+      {% set chart_title, summary, chart, table, row_count = item %}
+      <article class="chart">
+        <h3>{{ chart_title }}</h3>
+        {% if summary %}<p>{{ summary }}</p>{% endif %}
+        {{ chart | safe }}
+        {% if table %}
+        <details>
+          <summary>Xem dữ liệu biểu đồ</summary>
+          {% if row_count > 40 %}<p>40 dòng đầu trong {{ row_count }} dòng dùng để vẽ.</p>{% endif %}
+          <div class="table">{{ table | safe }}</div>
+        </details>
+        {% endif %}
+      </article>
+    {% endmacro %}
+    {% if charts %}
+    <section>
+      <h2>Biểu đồ</h2>
+      <div class="charts">
+        {% for chart in charts[:3] %}{{ show_chart(chart) }}{% endfor %}
+      </div>
+      {% if charts | length > 3 %}
+      <details>
+        <summary>Phân tích thêm theo cột</summary>
+        <div class="charts">
+          {% for chart in charts[3:] %}{{ show_chart(chart) }}{% endfor %}
+        </div>
+      </details>
+      {% endif %}
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

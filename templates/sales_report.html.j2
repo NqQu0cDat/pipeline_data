@@ -1,0 +1,31 @@
+{% extends "report_base.html.j2" %}
+{% set title = "Báo cáo bán hàng" %}
+{% block content %}
+    <section>
+      <h2>Tổng quan bán hàng</h2>
+      <div class="cards">
+        {% for label, value in cards %}
+          <article class="card">{{ label }} <strong>{{ value }}</strong></article>
+        {% endfor %}
+      </div>
+      <p>Doanh thu là tổng theo dòng và dùng đơn vị tiền của dữ liệu. Mã đơn lặp được đếm một lần.</p>
+      <p>{{ excluded_rows }} dòng bị loại khỏi chỉ số do thiếu mã đơn,
+        ngày hoặc doanh thu hợp lệ.</p>
+    </section>
+    <section>
+      <h2>Cột dùng để tính chỉ số</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Vai trò</th><th scope="col">Cột dữ liệu</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ngày đơn</th><td>{{ mapping.order_date }}</td></tr>
+            <tr><th scope="row">Mã đơn</th><td>{{ mapping.order_id }}</td></tr>
+            <tr><th scope="row">Doanh thu</th><td>{{ mapping.revenue }}</td></tr>
+            {% if mapping.group is not none %}
+            <tr><th scope="row">Phân nhóm</th><td>{{ mapping.group }}</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+{% endblock %}

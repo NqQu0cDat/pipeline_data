@@ -1,0 +1,264 @@
+/* Streamlit sets color-scheme on the app, including when its theme changes. */
+.stApp {
+  --app-surface: light-dark(#fff, #1c1c1e);
+  --app-border: light-dark(#d9ccc3, #545458);
+  --app-text: light-dark(#14222c, #f5f5f7);
+  --app-accent: light-dark(#a34917, #64b5ff);
+  --app-selection: light-dark(#ffe0cc, #2c2c2e);
+  --app-muted: light-dark(#52636f, #b5b5ba);
+  --app-grid: light-dark(#e6ddd7, #363638);
+  --app-chart-primary: light-dark(#0b6970, #62c0c7);
+  --app-chart-comparison: light-dark(#2f5f8f, #7fa6d6);
+  --app-tint: color-mix(in srgb, var(--app-accent) 11%, var(--app-surface));
+  --space-8: .47rem;
+  --space-12: .71rem;
+  --space-16: .94rem;
+  --space-24: 1.41rem;
+}
+
+.stMainBlockContainer {
+  max-width: 76rem;
+  padding: 4.5rem clamp(.85rem, 3vw, 2.5rem) 3rem;
+}
+
+.st-key-workspace_brand {
+  padding: var(--space-8) var(--space-8) 0;
+}
+.st-key-workspace_brand h2 {
+  color: var(--app-text);
+  font: 650 1.06rem/1.25 system-ui, sans-serif;
+  padding: 0;
+}
+.st-key-workspace_source {
+  border-top: 1px solid var(--app-border);
+  padding-top: var(--space-16);
+}
+.st-key-workspace_source [data-testid="stCaptionContainer"] :is(p, span) {
+  color: var(--app-muted) !important;
+}
+.st-key-workspace_source [data-testid="stCaptionContainer"] {
+  color: var(--app-muted) !important;
+  opacity: 1;
+}
+.st-key-workspace_nav [role="radiogroup"] { gap: .25rem; }
+.st-key-workspace_nav [role="radiogroup"] > div { width: 100%; }
+.st-key-workspace_nav label:has(input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-8) var(--space-12);
+  margin: 0;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: .47rem;
+}
+.st-key-workspace_nav label p { font: .88rem/1.35 system-ui, sans-serif; }
+.st-key-workspace_nav label:has(input[type="radio"]):hover { background: var(--app-tint); }
+.st-key-workspace_nav label:has(input:checked) {
+  background: var(--app-selection);
+  box-shadow: inset .18rem 0 var(--app-accent);
+  color: var(--app-text);
+}
+.st-key-workspace_nav label:has(input:checked) p { font-weight: 650; }
+.st-key-workspace_nav label:has(input:focus-visible) {
+  outline: 3px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.st-key-workspace { container: workspace / inline-size; }
+.st-key-workspace :is(
+  [data-testid="stMarkdownContainer"] p,
+  [data-testid="stMetric"] p,
+  [data-testid="stMetricValue"],
+  [data-testid="stWidgetLabel"] p
+) {
+  font-family: system-ui, sans-serif;
+}
+
+/* The header stays in the scroll flow under Streamlit's own controls. */
+.st-key-workspace_header {
+  border-bottom: 1px solid var(--app-border);
+  padding-bottom: var(--space-24);
+}
+.st-key-workspace_header h1 {
+  padding: 0;
+  margin: 0;
+  font: 650 1.647rem/1.2 system-ui, sans-serif;
+}
+.st-key-workspace_header p { overflow-wrap: anywhere; }
+.st-key-workspace_identity { gap: var(--space-8); }
+.st-key-workspace_header [data-testid="stButton"] {
+  display: flex;
+  justify-content: flex-end;
+}
+.st-key-workspace_header [data-testid="stSelectbox"] {
+  max-width: 18rem;
+  margin-inline-start: auto;
+}
+.st-key-workspace_metadata {
+  flex-flow: row wrap;
+  align-items: center;
+  column-gap: var(--space-12);
+  row-gap: var(--space-8);
+}
+.st-key-workspace_metadata > :first-child { flex: 0 0 auto; }
+.st-key-workspace_metadata > :last-child:not(:first-child) { flex: 1 1 15rem; min-width: 0; }
+.st-key-workspace :is(h2, h3) {
+  font: 650 1.176rem/1.3 system-ui, sans-serif;
+}
+
+.st-key-workspace [class*="st-key-workspace_card_"],
+.st-key-workspace [class*="st-key-workspace_kpi_"],
+.st-key-workspace_brief {
+  background-color: var(--app-surface);
+}
+.st-key-workspace_brief {
+  border-inline-start: .1875rem solid var(--app-accent);
+}
+.st-key-workspace [data-testid="stMetricLabel"] p { font-size: .824rem; font-weight: 600; }
+.st-key-workspace [data-testid="stMetricValue"],
+.st-key-workspace [data-testid="stMetricValue"] > div {
+  font-size: clamp(1.412rem, 2.2vw, 1.765rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.st-key-workspace [data-testid="stDataFrame"] { min-width: 0; max-width: 100%; }
+.st-key-workspace [class*="st-key-workspace_card_"] h3 {
+  color: var(--app-text);
+  font: 600 1rem/1.35 system-ui, sans-serif;
+  padding: 0;
+}
+.st-key-workspace [data-testid="stText"] > * {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: system-ui, sans-serif;
+}
+.st-key-workspace_metadata [data-testid="stText"] > *,
+.st-key-workspace [data-testid="stCaptionContainer"] :is(p, span) {
+  font-size: .824rem;
+  line-height: 1.45;
+  color: var(--app-muted) !important;
+}
+.st-key-workspace [data-testid="stCaptionContainer"] { color: var(--app-muted); opacity: 1; }
+.st-key-workspace_brief h3 { font-size: .824rem; text-transform: uppercase; }
+.st-key-workspace_brief [data-testid="stVerticalBlock"] { gap: .45rem; }
+.st-key-workspace_brief [data-testid="stText"] { font-size: 1rem; }
+.st-key-workspace_brief_headline [data-testid="stText"] { font-size: 1.059rem; font-weight: 650; }
+.st-key-workspace_brief_headline { margin-block: .25rem; }
+.st-key-workspace [data-testid="stTable"] { overflow-x: auto; }
+.st-key-workspace .gridlayer path { stroke: var(--app-grid) !important; }
+.st-key-workspace .js-plotly-plot :is(.xaxislayer-above, .yaxislayer-above, .legend, .infolayer) text {
+  fill: var(--app-text) !important;
+}
+.st-key-workspace .js-plotly-plot .hovertext path {
+  fill: var(--app-surface) !important;
+  stroke: var(--app-muted) !important;
+}
+.st-key-workspace .js-plotly-plot .hovertext text { fill: var(--app-text) !important; }
+/* Keep SVG marks legible if the browser changes appearance before a rerun. */
+.st-key-workspace .js-plotly-plot :is(.scatterlayer .js-line, .boxlayer .box) {
+  stroke: var(--app-chart-primary) !important;
+}
+.st-key-workspace .js-plotly-plot :is(.scatterlayer .point, .boxlayer .point),
+.st-key-workspace .js-plotly-plot .barlayer .trace:first-child .point path:not([style*="url("]) {
+  fill: var(--app-chart-primary) !important;
+}
+.st-key-workspace_card_chart_missing_comparison .js-plotly-plot pattern rect {
+  fill: var(--app-chart-primary) !important;
+}
+.st-key-workspace_card_chart_missing_comparison .js-plotly-plot .barlayer .trace:nth-child(2) .point path {
+  fill: var(--app-chart-comparison) !important;
+}
+.st-key-workspace_intro { padding: 1.4rem 0; }
+.st-key-workspace_intro h2 { max-width: 25ch; }
+.st-key-workspace_intro p { max-width: 56ch; }
+.st-key-workspace_intro [data-testid="stCaptionContainer"] { color: var(--app-muted); }
+.st-key-workspace [data-testid="stAlert"] { border-radius: .65rem; }
+
+.st-key-workspace :is(button, [role="button"], [data-testid="stDownloadButton"] button),
+.stSidebar :is(button, [role="button"]) {
+  min-height: 2.5rem;
+  transition: border-color 120ms, background-color 120ms;
+}
+.stApp :is(button[kind="primary"], button[data-testid="stBaseButton-primary"]):not(:disabled),
+.stApp :is(button[kind="primary"], button[data-testid="stBaseButton-primary"]):not(:disabled) :is(p, span) {
+  color: light-dark(#fff, #000) !important;
+}
+.stApp :is(button, a, input, textarea, select, summary, [role="button"], [role="radio"]):focus-visible {
+  outline: 3px solid var(--app-accent) !important;
+  outline-offset: 2px;
+}
+
+/* The caption below the uploader presents the application limit, not the transport cap. */
+.st-key-source_upload [data-testid="stFileUploaderDropzoneInstructions"] small,
+.st-key-source_upload [data-testid="stFileUploaderDropzoneInstructions"] > div > span:last-child {
+  display: none;
+}
+
+@media (max-width: 62rem) {
+  .st-key-workspace [class*="st-key-workspace_card_chart_"] .modebar { max-width: 100%; }
+  .st-key-workspace_metrics [data-testid="stHorizontalBlock"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-key-workspace_metrics [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    min-width: 0;
+    width: auto;
+  }
+}
+@container workspace (max-width: 43rem) {
+  .st-key-workspace_metrics [data-testid="stHorizontalBlock"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-key-workspace_metrics [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    min-width: 0;
+    width: auto;
+  }
+  .st-key-workspace_header [data-testid="stHorizontalBlock"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+  .st-key-workspace_header [data-testid="stColumn"] { min-width: 0; width: auto; }
+  .st-key-workspace_header [data-testid="stButton"] { justify-content: flex-start; }
+  .st-key-workspace_header [data-testid="stSelectbox"] { max-width: none; margin-inline-start: 0; }
+}
+@media (max-width: 48rem) {
+  .stMainBlockContainer { padding-top: 4.25rem; }
+  .st-key-workspace :is(button, [role="button"], [data-testid="stDownloadButton"] button),
+  .stSidebar :is(button, [role="button"]) { min-height: 2.75rem; }
+  .st-key-workspace [data-testid="stHorizontalBlock"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+  .st-key-workspace [data-testid="stColumn"] { min-width: 0; width: auto; }
+  .st-key-workspace_metrics [data-testid="stHorizontalBlock"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 26.25rem) {
+  .st-key-workspace_metrics [data-testid="stHorizontalBlock"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stApp *, .stApp *::before, .stApp *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .stApp { --app-border: var(--app-text); --app-grid: var(--app-muted); }
+  .st-key-workspace_nav label:has(input:checked) { border-color: var(--app-accent); }
+  .st-key-workspace [class*="st-key-workspace_card_"],
+  .st-key-workspace [data-testid="stMetric"] { border-width: 2px; }
+}
