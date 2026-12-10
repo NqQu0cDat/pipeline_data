@@ -1,10 +1,18 @@
 # Auto Data Pipeline
 
-Ứng dụng Streamlit tiếng Việt để kiểm tra, làm sạch và phân tích dữ liệu dạng bảng trên máy cá nhân. Ứng dụng đọc CSV, XLSX và JSON, so sánh chất lượng dữ liệu trước và sau khi làm sạch, rồi xuất dữ liệu sạch, nhật ký và báo cáo HTML tương tác mở được ngoại tuyến.
+Auto Data Pipeline biến tệp CSV, Excel hoặc JSON thành **dữ liệu sạch, dashboard và báo cáo HTML**. Ứng dụng Streamlit tiếng Việt chạy cục bộ, phù hợp cho các công việc lặp lại như kiểm tra file bán hàng hằng tuần, xử lý ô thiếu hoặc dòng trùng, rồi chia sẻ số liệu với đồng nghiệp.
+
+**Luồng sử dụng:** Nạp tệp → Kiểm tra dữ liệu gốc → Chọn quy tắc làm sạch → Xem Dashboard → Tải kết quả.
+
+- **Kiểm tra dữ liệu:** Xem trước các dòng, kiểu dữ liệu suy luận, số ô thiếu, dòng trùng và ngoại lệ.
+- **Làm sạch có thể kiểm tra lại:** Áp dụng quy tắc lên bản sao, so sánh chỉ số trước–sau và xem nhật ký thay đổi.
+- **Phân tích và chia sẻ:** Chuyển giữa dashboard chất lượng dữ liệu và bán hàng. Tải CSV, XLSX, nhật ký CSV hoặc báo cáo HTML tương tác mở ngoại tuyến.
+
+Giao diện có chế độ sáng cam đào và chế độ tối nền đen, với bố cục thích ứng cho màn hình hẹp.
 
 ## Cài đặt và chạy
 
-Cần Python 3.11 trở lên. Chạy lệnh từ thư mục gốc của dự án.
+Cần **Python 3.11 trở lên**. Sau khi clone repo, mở terminal ở thư mục gốc của dự án và chạy các lệnh tương ứng với hệ điều hành.
 
 **macOS hoặc Linux**
 
@@ -17,21 +25,22 @@ python -m streamlit run app.py
 
 **Windows PowerShell**
 
+Kiểm tra `py -3 --version` trả về Python 3.11 trở lên trước khi tạo môi trường ảo.
+
 ```powershell
 py -3 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Sau khi khởi động, mở [ứng dụng tại 127.0.0.1:8501](http://127.0.0.1:8501). Sau khi cài thư viện, ứng dụng có thể chạy ngoại tuyến.
+Mở [http://127.0.0.1:8501](http://127.0.0.1:8501). Sau khi cài thư viện, ứng dụng và báo cáo HTML có thể dùng mà không cần kết nối Internet.
 
 ## Dùng thử với dữ liệu mẫu
 
-1. Trong **Dữ liệu gốc**, chọn **Nạp dữ liệu mẫu** để mở bộ dữ liệu bán hàng giả lập gồm 5.000 dòng. Màn hình hiển thị 100 dòng đầu, kiểu dữ liệu suy luận, số ô thiếu, số dòng trùng, thống kê số và ngoại lệ.
-2. Chọn **Thiết lập làm sạch**, xem lại các quy tắc rồi bấm **Chạy làm sạch**. Với thiết lập mặc định, bộ dữ liệu mẫu còn 4.950 dòng sau khi loại dòng trùng. Xem chỉ số trước và sau cùng nhật ký ghi số dòng chịu tác động theo từng bước.
-3. Chọn **Xem Dashboard**. Mở **Bộ lọc dữ liệu**, chọn cột `city` rồi chọn giá trị `Ho Chi Minh`. Để xem doanh thu và số đơn hàng, đổi **Loại báo cáo** sang **Bán hàng**.
-4. Mở **Báo cáo & tải về** để tải CSV sạch, Excel sạch, nhật ký CSV hoặc báo cáo HTML. Tệp xuất sử dụng toàn bộ lần chạy, kể cả khi Dashboard đang lọc.
-5. Mở **Lịch sử** để xem các lần làm sạch đã lưu. DuckDB lưu dữ liệu sạch và thông tin lần chạy trong `data/pipeline.db`.
+1. Trong **Dữ liệu gốc**, chọn **Nạp dữ liệu mẫu** để mở 5.000 dòng bán hàng giả lập.
+2. Chọn **Thiết lập làm sạch → Chạy làm sạch**. Với thiết lập mặc định, dữ liệu mẫu còn **4.950 dòng**. Xem chỉ số trước–sau và nhật ký ngay trên màn hình.
+3. Chọn **Xem Dashboard**. Để thử lọc, mở **Bộ lọc dữ liệu**, chọn cột `city` rồi chọn `Ho Chi Minh`. Đổi **Loại báo cáo** sang **Bán hàng** để xem doanh thu và số đơn.
+4. Mở **Báo cáo & tải về** để tải kết quả. Mở **Lịch sử** để xem tệp gốc, thời gian, số dòng và điểm chất lượng của các lần chạy đã lưu.
 
 Bộ dữ liệu mẫu có sẵn trong [sample_data/messy_sales.csv](sample_data/messy_sales.csv). Chạy `python scripts/generate_sample_data.py` để tạo lại tệp.
 
@@ -54,26 +63,34 @@ Ví dụ dưới đây biểu diễn hai dòng dữ liệu JSON.
 ]
 ```
 
-## Làm sạch và phân tích
+## Cách xử lý dữ liệu
 
 - Các quy tắc làm sạch gồm chuẩn hóa tên cột, khoảng trắng và ký hiệu rỗng, xóa dòng và cột rỗng, chuyển kiểu, chuẩn hóa danh mục, xử lý giá trị thiếu theo kiểu cột, xử lý ngoại lệ rồi xóa dòng trùng.
 - Điểm chất lượng trên thang 100 dựa trên bốn tỷ lệ. Trọng số là 40% cho ô thiếu, 25% cho dòng trùng, 20% cho ngoại lệ theo khoảng tứ phân vị (IQR) và 15% cho giá trị không phù hợp với kiểu suy luận. Mẫu số được mô tả trong [src/profiler.py](src/profiler.py).
+- Mặc định, app điền ô thiếu bằng trung vị với cột số, giá trị phổ biến nhất với cột danh mục và `Unknown` với cột văn bản. App giữ nguyên ô thiếu ở cột ngày giờ, đúng/sai và mã định danh.
 - Quy tắc chuyển kiểu đọc `12%` thành `0.12`, ưu tiên ngày ISO và đọc ngày số mơ hồ theo thứ tự ngày trước tháng. Định dạng số hỗ trợ dấu phẩy phân tách hàng nghìn và dấu chấm thập phân. Giá trị không đọc được trong cột số, ngày hoặc đúng/sai có thể thành ô thiếu trước bước điền. Nhật ký ghi lại số lượng.
-- Cách xử lý ngoại lệ mặc định là đánh dấu. Có thể chọn giữ nguyên, đưa giá trị về ngưỡng IQR hoặc xóa dòng có ngoại lệ.
+- Ngoại lệ được đánh dấu mặc định, giúp bạn xem lại giá trị gốc. Các lựa chọn khác là bỏ qua, đưa giá trị về ngưỡng IQR hoặc xóa dòng có ngoại lệ.
 
-### Dashboard và báo cáo HTML
+## Dashboard và báo cáo HTML
 
-- **Chất lượng dữ liệu** là mẫu mặc định. Dashboard có bộ lọc theo ngày và danh mục, cùng các biểu đồ phân phối, chuỗi thời gian và tương quan khi có cột phù hợp. Báo cáo HTML gồm chỉ số trước và sau, nhật ký và biểu đồ tương tác.
-- **Bán hàng** yêu cầu chọn cột **Ngày đơn**, **Mã đơn** và **Doanh thu**. Có thể chọn thêm cột phân nhóm. Với dữ liệu mẫu, ứng dụng tự gợi ý `order_date`, `order_id`, `total_amount` và `category`.
-- Chỉ số bán hàng cộng doanh thu theo dòng hợp lệ, đếm mã đơn duy nhất và tính giá trị đơn trung bình. Mỗi dòng cần có ngày, mã đơn và doanh thu hợp lệ. Dùng cùng một đơn vị tiền cho toàn bộ cột doanh thu.
-- Dashboard và trang **Báo cáo & tải về** dùng chung mẫu và lựa chọn cột. Nếu chưa chọn đủ cột hoặc không có dòng bán hàng hợp lệ, chọn **Chất lượng dữ liệu** để xuất HTML.
+| Loại báo cáo | Dùng để xem |
+| --- | --- |
+| **Chất lượng dữ liệu** *(mặc định)* | Điểm chất lượng, số dòng, tỷ lệ ô thiếu và dòng trùng. Có so sánh tỷ lệ thiếu trước–sau và các biểu đồ phân phối, xu hướng hoặc tương quan khi có cột phù hợp. |
+| **Bán hàng** | Tổng doanh thu, số mã đơn duy nhất và giá trị đơn trung bình. Chọn cột **Ngày đơn**, **Mã đơn**, **Doanh thu**, và có thể thêm một cột phân nhóm để xem nhóm nào có doanh thu cao nhất. |
 
-### Giới hạn
+Cả hai chế độ có **Tóm tắt 60 giây**. Với dữ liệu mẫu, app gợi ý `order_date`, `order_id`, `total_amount` và `category` cho báo cáo bán hàng. Doanh thu được cộng theo từng dòng hợp lệ, còn mã đơn lặp được đếm một lần. Chọn cột thành tiền theo dòng và dùng cùng một đơn vị tiền trong cột đó.
 
-- Pipeline xử lý dữ liệu trong bộ nhớ. Tệp XLSX nén có thể cần lượng RAM lớn hơn nhiều so với kích thước tệp.
+**Phạm vi số liệu:** Bộ lọc giúp khám phá một phần dữ liệu trên Dashboard. Trong chế độ Chất lượng dữ liệu, tóm tắt và biểu đồ trước–sau vẫn dùng toàn bộ lần chạy. Mọi tệp tải về đều dùng toàn bộ lần chạy, kể cả khi Dashboard đang lọc. Nếu báo cáo bán hàng chưa có cột phù hợp hoặc không có dòng hợp lệ, chọn **Chất lượng dữ liệu** để xuất HTML.
+
+## Lưu trữ và giới hạn
+
+- DuckDB lưu dữ liệu sạch và thông tin lần chạy trong `data/pipeline.db` trên máy chạy ứng dụng. Các tệp xuất được tải qua trình duyệt.
+- Pipeline xử lý dữ liệu trong bộ nhớ. Tệp XLSX nén có thể cần RAM lớn hơn nhiều so với kích thước tệp.
 - Biểu đồ phân phối dùng tối đa 20.000 điểm mỗi cột. Biểu đồ so sánh ô thiếu hiển thị tối đa 12 cột và ma trận tương quan dùng tối đa 30 cột.
 
-## Cấu trúc dự án
+## Công nghệ và cấu trúc dự án
+
+Dự án dùng Python, Streamlit, pandas, Plotly, DuckDB và Jinja2.
 
 | Đường dẫn | Nội dung |
 | --- | --- |
@@ -92,13 +109,8 @@ Chạy bộ kiểm thử từ thư mục gốc bằng Python trong môi trườn
 python -m pytest -q
 ```
 
-## Trước khi đưa lên Git
+## Đóng góp và giấy phép
 
-Giữ tệp tải lên, tệp xuất, cơ sở dữ liệu cục bộ và môi trường ảo ngoài commit. [Danh sách loại trừ trong .gitignore](.gitignore) đã bao gồm `data/`, `*.db` và `.venv/`. Dùng dữ liệu giả lập trong ví dụ và ảnh minh họa.
+Xem [AGENTS.md](AGENTS.md) để biết quy ước chỉnh sửa, kiểm thử và đồng bộ tài liệu. Dùng dữ liệu giả lập trong ví dụ và ảnh minh họa. Giữ tệp tải lên, tệp xuất, cơ sở dữ liệu cục bộ và môi trường ảo ngoài commit.
 
-Kiểm tra danh sách tệp trong thư mục làm việc và các thay đổi đã được đưa vào vùng staging trước khi commit.
-
-```bash
-git status --short
-git diff --cached --stat
-```
+Phát hành theo [giấy phép MIT](LICENSE).
